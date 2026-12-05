@@ -1,0 +1,13 @@
+{
+  "scanned": "2026-12-04",
+  "findings": {
+    "fonts": "none",
+    "palette": "none",
+    "motion": "none",
+    "spacing": "none",
+    "framework": "vanilla Node.js + HTML/CSS/JS",
+    "material": "2 Основные экзаменационные тестовые вопросы по истории Казахстана.docx (586 questions)"
+  },
+  "preserve": ["question bank in .docx"],
+  "introduce": ["Werkstatt theme", "app scope", "tokens.css", "base.css", "Floor gates"]
+}

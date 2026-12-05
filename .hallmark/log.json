@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-04",
+    "mode": "build",
+    "scope": "app",
+    "shape": "app screen",
+    "genre": "playful",
+    "theme": "Werkstatt",
+    "axes": "mid/geometric-sans/cool",
+    "nav": "slab top bar",
+    "signature": "five-cell Bauhaus answer board boxed in 3px ink rules",
+    "waived": [],
+    "prompt": "Create kahoot like website with a feature of creating quiz, Q/A stored in a Word file, setting duration of each question, displaying correct answer after answering, result at the end and wrong answered questions, accessible from the internet."
+  }
+]

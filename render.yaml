@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: quizwerk
+    runtime: node
+    plan: free
+    buildCommand: echo "No external packages needed"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22

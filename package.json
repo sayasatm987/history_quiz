@@ -1,0 +1,13 @@
+{
+  "name": "quizwerk",
+  "version": "1.0.0",
+  "description": "Kahoot-style quiz creator, Word (.docx) importer, solo trainer, and live PIN multiplayer web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "internet": "node start-internet.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
