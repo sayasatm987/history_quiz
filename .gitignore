@@ -1,5 +1,6 @@
 node_modules/
 data/tunnel_key
 data/tunnel_key.pub
+data/tunnel_known_hosts
 data/public-url.txt
 data/*.tmp

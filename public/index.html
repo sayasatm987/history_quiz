@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QUIZWERK: Интерактивные викторины из Word</title>
-  <meta name="description" content="Создание и проведение интерактивных викторин из документов Word с таймером на каждый вопрос, проверкой ответов и разбором ошибок.">
+  <title>QUIZWERK: Интерактивные викторины</title>
+  <meta name="description" content="Интерактивные викторины с таймером на каждый вопрос, проверкой ответов и разбором ошибок.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="./app.css">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skipToContent">Перейти к содержимому</a>
@@ -19,8 +19,6 @@
 
       <nav class="topnav" aria-label="Основная навигация">
         <button class="topnav__link is-current" type="button" data-nav="quizzes" data-i18n="navQuizzes">Викторины</button>
-        <button class="topnav__link" type="button" data-nav="join" data-i18n="navJoin">Войти по PIN</button>
-        <button class="topnav__link" type="button" data-nav="create" data-i18n="navCreate">Создать квиз</button>
       </nav>
 
       <div class="topbar__tools">
@@ -36,43 +34,14 @@
   </header>
 
   <main id="main" class="workspace container">
-    <div class="undo-bar" id="undo-bar" hidden role="status" aria-live="polite">
-      <span id="undo-msg">Действие выполнено.</span>
-      <button class="btn" type="button" id="btn-undo-delete" data-i18n="btnUndo">Отменить</button>
-    </div>
-
     <!-- SCREEN 1: QUIZ LIBRARY + QUICK PIN JOIN -->
     <section id="view-quizzes" class="screen" aria-labelledby="heading-quizzes">
       <div class="hub-head">
         <div class="hub-head__title">
           <h1 id="heading-quizzes" data-i18n="hubTitle">Библиотека викторин</h1>
-          <p class="lead" data-i18n="hubLead">Импортируйте вопросы из документа Word, задавайте время на ответ и проводите одиночные тренировки или живые игры по коду комнаты.</p>
-        </div>
-        <div class="hub-head__actions">
-          <button class="btn btn--primary" type="button" id="btn-open-creator" data-i18n="btnCreateOrImport">Создать или загрузить Word</button>
+          <p class="lead" data-i18n="hubLead">Задавайте время на ответ, выбирайте диапазон или случайные вопросы и проходите тренировку с разбором ошибок даже без интернета.</p>
         </div>
       </div>
-
-      <!-- Quick Join Bar -->
-      <form id="quick-join-form" class="join-strip" novalidate>
-        <div class="join-strip__cell join-strip__intro">
-          <h2 data-i18n="quickJoinHead">Живая игра по PIN</h2>
-          <p data-i18n="quickJoinSub">Введите шестизначный код с экрана ведущего и ваше имя.</p>
-        </div>
-        <div class="join-strip__cell">
-          <label class="field-label" for="quick-pin" data-i18n="labelPin">Код игры (PIN)</label>
-          <input class="input num" id="quick-pin" name="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="482915" required aria-required="true">
-          <p class="field-help" id="quick-pin-help" aria-live="polite"></p>
-        </div>
-        <div class="join-strip__cell">
-          <label class="field-label" for="quick-nick" data-i18n="labelNickname">Имя участника</label>
-          <input class="input" id="quick-nick" name="nickname" type="text" autocomplete="nickname" maxlength="28" placeholder="Алия" required aria-required="true">
-          <p class="field-help" id="quick-nick-help" aria-live="polite"></p>
-        </div>
-        <div class="join-strip__cell join-strip__submit">
-          <button class="btn" type="submit" id="quick-join-btn" data-i18n="btnJoinGame">Подключиться</button>
-        </div>
-      </form>
 
       <!-- Quiz List Region with 4 Data States: loading, empty, error, full -->
       <div class="region" id="quizzes-region">
@@ -83,8 +52,7 @@
 
         <div class="state-empty" id="quizzes-empty" hidden>
           <h2 data-i18n="emptyQuizzesHead">Список викторин пока пуст</h2>
-          <p data-i18n="emptyQuizzesBody">Загрузите документ Word (.docx) с вопросами и галочкой у правильного ответа или соберите викторину вручную.</p>
-          <button class="btn btn--primary" type="button" data-action="go-create" data-i18n="btnUploadFirstDocx">Загрузить файл Word</button>
+          <p data-i18n="emptyQuizzesBody">В библиотеке пока нет доступных викторин.</p>
         </div>
 
         <div class="state-error" id="quizzes-error" hidden role="alert">
@@ -95,123 +63,10 @@
 
         <div class="quiz-table-wrap" id="quizzes-list" role="list">
           <noscript>
-            <p class="noscript-note">Для запуска таймера викторины и загрузки файлов Word включите JavaScript в браузере.</p>
+            <p class="noscript-note">Для запуска таймера и прохождения викторин включите JavaScript в браузере.</p>
           </noscript>
         </div>
         <p class="field-help" id="quiz-action-error" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: DEDICATED JOIN BY PIN -->
-    <section id="view-join" class="screen" hidden aria-labelledby="heading-join">
-      <div class="narrow-sheet">
-        <h1 id="heading-join" data-i18n="joinScreenTitle">Подключение к комнате</h1>
-        <p class="lead" data-i18n="joinScreenLead">Присоединяйтесь с телефона или ноутбука к живой викторине ведущего.</p>
-
-        <form id="full-join-form" class="ruled-form" novalidate>
-          <div class="form-row">
-            <label class="field-label" for="join-pin" data-i18n="labelPin">Код игры (6 цифр)</label>
-            <input class="input num" id="join-pin" name="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="482915" required aria-required="true">
-            <p class="field-help" id="join-pin-help" aria-live="polite"></p>
-          </div>
-          <div class="form-row">
-            <label class="field-label" for="join-nick" data-i18n="labelNickname">Ваше имя на табло</label>
-            <input class="input" id="join-nick" name="nickname" type="text" autocomplete="nickname" maxlength="28" placeholder="Тимур" required aria-required="true">
-            <p class="field-help" id="join-nick-help" aria-live="polite"></p>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn--primary" type="submit" id="full-join-btn" data-i18n="btnEnterLobby">Войти в лобби</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: QUIZ CREATOR & WORD (.DOCX) IMPORTER -->
-    <section id="view-create" class="screen" hidden aria-labelledby="heading-create">
-      <div class="hub-head">
-        <div class="hub-head__title">
-          <h1 id="heading-create" data-i18n="creatorTitle">Конструктор викторины</h1>
-          <p class="lead" data-i18n="creatorLead">Импортируйте вопросы из файла Word (.docx) с отметкой ✓ у верного ответа или добавьте свои вопросы ниже.</p>
-        </div>
-        <div class="hub-head__actions">
-          <button class="btn" type="button" id="btn-new-blank" data-i18n="btnResetDraft">Очистить черновик</button>
-          <button class="btn btn--primary" type="button" id="btn-save-quiz" data-i18n="btnSaveQuiz">Сохранить викторину</button>
-        </div>
-      </div>
-
-      <!-- Word Import Ruled Box -->
-      <div class="import-sheet">
-        <div class="import-sheet__col import-sheet__drop">
-          <h2 data-i18n="importWordHead">Импорт из файла Word (.docx)</h2>
-          <p data-i18n="importWordHint">Поддерживается формат нумерованных вопросов, где правильный вариант отмечен символом ✓, ✔ или +.</p>
-          <div class="import-controls">
-            <label class="btn" for="docx-file-input" id="docx-upload-label">
-              <span data-i18n="btnChooseDocx">Выбрать файл .docx</span>
-            </label>
-            <input class="visually-hidden" id="docx-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <a class="text-link" href="/api/sample-docx" download="quizwerk-sample-template.docx" data-i18n="linkDownloadSample">Скачать образец .docx</a>
-          </div>
-          <p class="field-help" id="import-status" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="import-sheet__col import-sheet__format">
-          <h3 data-i18n="formatExampleHead">Формат вопросов в Word</h3>
-          <pre class="format-sample"><code>1. В какой период истории человечества огонь добывали путем трения?
-✓ 1. в палеолите;
-2. в эпоху железа;
-3. в мезолите;
-4. в неолите;
-5. в эпоху бронзы.</code></pre>
-          <details class="paste-disclosure">
-            <summary data-i18n="pasteTextToggle">Или вставить текст вопросов напрямую</summary>
-            <div class="paste-box">
-              <label class="field-label" for="paste-raw-text" data-i18n="labelPasteText">Текст с вопросами и вариантами</label>
-              <textarea class="input textarea" id="paste-raw-text" rows="5" placeholder="1. Вопрос?&#10;✓ 1. Правильный ответ;&#10;2. Неверный ответ."></textarea>
-              <div class="paste-box__actions">
-                <button class="btn" type="button" id="btn-parse-text" data-i18n="btnParseText">Распознать текст</button>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <!-- Quiz Details Form -->
-      <div class="meta-sheet">
-        <div class="meta-sheet__cell meta-sheet__wide">
-          <label class="field-label" for="quiz-title-input" data-i18n="labelQuizTitle">Название викторины (обязательно)</label>
-          <input class="input" id="quiz-title-input" type="text" maxlength="160" placeholder="История Казахстана: Палеолит и бронза" required aria-required="true">
-          <p class="field-help" id="quiz-title-help" aria-live="polite"></p>
-        </div>
-        <div class="meta-sheet__cell meta-sheet__wide">
-          <label class="field-label" for="quiz-desc-input" data-i18n="labelQuizDesc">Описание (необязательно)</label>
-          <input class="input" id="quiz-desc-input" type="text" maxlength="280" placeholder="Экзаменационные вопросы для подготовки группы">
-          <p class="field-help"></p>
-        </div>
-        <div class="meta-sheet__cell">
-          <label class="field-label" for="quiz-duration-input" data-i18n="labelDefaultDuration">Секунд на вопрос</label>
-          <input class="input num" id="quiz-duration-input" type="number" min="5" max="300" step="1" value="20">
-          <p class="field-help" data-i18n="helpDefaultDuration">От 5 до 300 с</p>
-        </div>
-      </div>
-
-      <!-- Questions Editor Toolbar -->
-      <div class="editor-bar">
-        <div class="editor-bar__info">
-          <h2 id="editor-count-heading" class="num">Вопросы (1)</h2>
-        </div>
-        <div class="editor-bar__controls">
-          <label class="visually-hidden" for="editor-search" data-i18n="labelSearchQuestions">Поиск по вопросам</label>
-          <input class="input editor-search" id="editor-search" type="search" placeholder="Поиск по тексту вопроса">
-          <button class="btn" type="button" id="btn-add-question" data-i18n="btnAddQuestion">Добавить вопрос</button>
-        </div>
-      </div>
-
-      <div id="editor-questions-list" class="editor-list"></div>
-
-      <div class="editor-pager" id="editor-pager" hidden>
-        <button class="btn" type="button" id="btn-page-prev" data-i18n="btnPrevPage">Назад</button>
-        <span class="num" id="editor-page-label">1 / 1</span>
-        <button class="btn" type="button" id="btn-page-next" data-i18n="btnNextPage">Вперед</button>
       </div>
     </section>
 
@@ -395,156 +250,16 @@
       <div id="results-review-list" class="review-list"></div>
     </section>
 
-    <!-- SCREEN 7: LIVE MULTIPLAYER ROOM (HOST & PLAYER VIEWS) -->
-    <section id="view-live" class="screen" hidden aria-labelledby="heading-live">
-      <h1 class="visually-hidden" id="heading-live" data-i18n="liveRoomAriaTitle">Живая комната викторины</h1>
-      <div class="arena-hud">
-        <div class="arena-hud__cell">
-          <small>PIN</small>
-          <strong class="num" id="live-hud-pin">000000</strong>
-        </div>
-        <div class="arena-hud__cell">
-          <small data-i18n="hudQuestion">Вопрос</small>
-          <strong class="num" id="live-hud-progress">Лобби</strong>
-        </div>
-        <div class="arena-hud__cell">
-          <small data-i18n="hudPlayers">Участники</small>
-          <strong class="num" id="live-hud-players">0</strong>
-        </div>
-        <div class="arena-hud__cell arena-hud__timer">
-          <small data-i18n="hudTimeLeft">Таймер</small>
-          <strong class="num" id="live-hud-timer">0</strong>
-        </div>
-        <div class="arena-hud__cell arena-hud__quit">
-          <button class="btn" type="button" id="btn-leave-live" data-i18n="btnExitRoom">Выйти</button>
-        </div>
-      </div>
-
-      <div class="timer-track" id="live-timer-track" hidden aria-hidden="true">
-        <div class="timer-fill keep-motion" id="live-timer-bar"></div>
-      </div>
-
-      <div class="state-loading" id="live-loading" hidden aria-live="polite">
-        <div class="skeleton-row"></div>
-      </div>
-
-      <div class="state-error" id="live-error" hidden role="alert">
-        <h2 data-i18n="liveErrorHead">Не удалось подключиться к комнате</h2>
-        <p id="live-error-msg">Комната с этим PIN не найдена или уже закрыта.</p>
-        <button class="btn" type="button" id="btn-live-error-back" data-i18n="btnToLibrary">В библиотеку</button>
-      </div>
-
-      <!-- Sub-state A: Lobby -->
-      <div id="live-lobby" class="live-stage">
-        <div class="pin-banner">
-          <div class="pin-banner__code">
-            <h2 class="pin-giant num" id="live-pin-giant">000 000</h2>
-            <small data-i18n="lobbyPinCaption">Код подключения (Game PIN)</small>
-          </div>
-          <div class="pin-banner__link">
-            <p class="join-url-text" id="live-join-url"></p>
-            <small data-i18n="lobbyLinkCaption">Ссылка для входа из интернета</small>
-            <div class="pin-banner__btns">
-              <button class="btn" type="button" id="btn-copy-join-link" data-i18n="btnCopyLink">Скопировать ссылку</button>
-              <button class="btn btn--primary" type="button" id="btn-host-start" hidden data-i18n="btnHostStart">Начать игру для всех</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lobby-roster-wrap">
-          <h2 id="live-title" data-i18n="lobbyRosterHead">Подключившиеся игроки</h2>
-          <p id="live-waiting-note" data-i18n="lobbyWaitingNote">Ожидаем участников. Как только все зайдут по PIN или ссылке, ведущий запустит первый вопрос.</p>
-          <ul class="player-chips" id="live-player-list"></ul>
-        </div>
-      </div>
-
-      <!-- Sub-state B: Active Question / Correct Answer Reveal -->
-      <div id="live-play" class="live-stage" hidden>
-        <div class="question-stage">
-          <p class="question-head" id="live-question-text"></p>
-          <p class="question-num num" id="live-bank-num"></p>
-        </div>
-
-        <div class="reveal-banner" id="live-reveal-banner" hidden role="status" aria-live="polite">
-          <div class="reveal-banner__body">
-            <strong class="reveal-banner__verdict" id="live-verdict-title"></strong>
-            <p class="reveal-banner__detail" id="live-verdict-detail"></p>
-          </div>
-          <div class="reveal-banner__actions" id="live-host-controls" hidden>
-            <button class="btn btn--primary" type="button" id="btn-host-next" data-i18n="btnNextQuestion">Далее</button>
-          </div>
-        </div>
-
-        <div class="host-early-bar" id="live-host-early-bar" hidden>
-          <span class="num" id="live-answered-counter">Ответили: 0 / 0</span>
-          <button class="btn" type="button" id="btn-host-reveal-now" data-i18n="btnRevealNow">Показать ответ сейчас</button>
-        </div>
-
-        <div class="answer-grid" id="live-options-grid" role="group" aria-label="Варианты ответа"></div>
-
-        <!-- Leaderboard shown during Reveal -->
-        <div class="live-standings" id="live-standings-box" hidden>
-          <h3 data-i18n="standingsHead">Таблица лидеров</h3>
-          <div class="table-scroll">
-            <table class="ruled-table">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col" data-i18n="colPlayer">Участник</th>
-                  <th scope="col" data-i18n="colCorrect">Верно</th>
-                  <th scope="col" data-i18n="colPoints">Очки</th>
-                </tr>
-              </thead>
-              <tbody id="live-standings-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sub-state C: Finished Room Leaderboard + Mistakes Review -->
-      <div id="live-finished" class="live-stage" hidden>
-        <div class="hub-head">
-          <div class="hub-head__title">
-            <h2 data-i18n="liveFinishedTitle">Финальный результат комнаты</h2>
-            <p class="lead" id="live-finished-sub"></p>
-          </div>
-          <div class="hub-head__actions">
-            <button class="btn btn--primary" type="button" id="btn-live-done-home" data-i18n="btnToLibrary">В библиотеку</button>
-          </div>
-        </div>
-
-        <div class="live-standings">
-          <h3 data-i18n="finalLeaderboardHead">Итоговый рейтинг участников</h3>
-          <div class="table-scroll">
-            <table class="ruled-table">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col" data-i18n="colPlayer">Участник</th>
-                  <th scope="col" data-i18n="colCorrect">Верных ответов</th>
-                  <th scope="col" data-i18n="colPoints">Очки</th>
-                </tr>
-              </thead>
-              <tbody id="live-final-leaderboard"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="review-header">
-          <h3 id="live-review-heading" data-i18n="wrongAnswersHeading">Разбор неверных ответов</h3>
-        </div>
-        <div id="live-review-list" class="review-list"></div>
-      </div>
-    </section>
   </main>
 
   <footer class="foot">
     <div class="container foot__inner">
       <p class="foot__brand">QUIZWERK</p>
-      <p class="foot__meta" data-i18n="footerMeta">Импорт вопросов Word (.docx), настраиваемый таймер и разбор ошибок.</p>
+      <p class="foot__meta" data-i18n="footerMeta">Автономный тренажер викторин: работает онлайн и офлайн, с таймером и разбором ошибок.</p>
     </div>
   </footer>
 
-  <script src="/app.js" defer></script>
+  <script src="./quizzes-data.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+.git
+.gitignore
+.hallmark
+node_modules
+data
+*.pdf
+README.md
+render.yaml
+start-internet.js
