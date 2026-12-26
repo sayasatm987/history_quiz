@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'quizwerk-offline-v1';
+const CACHE_NAME = 'quizwerk-offline-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const PRECACHE_URLS = [
   './base.css',
   './quizzes-data.js',
   './app.js',
+  './exports/kaz-history-kk.docx',
   './exports/kaz-history-full.docx',
   './exports/kaz-history-1-30.docx'
 ];
